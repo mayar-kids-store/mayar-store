@@ -1,5 +1,5 @@
 import * as jose from "jose";
-import { env } from "../lib/env";
+import { env } from ".../server/lib/env";
 import type { SessionPayload } from "./types";
 
 const JWT_ALG = "HS256";

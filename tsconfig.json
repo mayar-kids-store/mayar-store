@@ -20,8 +20,8 @@
       "@contracts/*": [
         "./contracts/*"
       ],
-      "@api/*": [
-        "./api/*"
+      "@server/*": [
+        "./server/*"
       ]
     }
   }

@@ -2,13 +2,13 @@ import type { Context } from "hono";
 import { setCookie } from "hono/cookie";
 import * as jose from "jose";
 import * as cookie from "cookie";
-import { env } from "../lib/env";
-import { getSessionCookieOptions } from "../lib/cookies";
+import { env } from ".../server/lib/env";
+import { getSessionCookieOptions } from ".../server/lib/cookies";
 import { Session } from "@contracts/constants";
 import { Errors } from "@contracts/errors";
 import { signSessionToken, verifySessionToken } from "./session";
 import { users as kimiUsers } from "./platform";
-import { findUserByUnionId, upsertUser } from "../queries/users";
+import { findUserByUnionId, upsertUser } from ".../server/queries/users";
 import type { TokenResponse } from "./types";
 
 async function exchangeAuthCode(

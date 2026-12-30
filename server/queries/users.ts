@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import * as schema from "@db/schema";
 import type { InsertUser } from "@db/schema";
 import { getDb } from "./connection";
-import { env } from "../lib/env";
+import { env } from ".../server/lib/env";
 
 export async function findUserByUnionId(unionId: string) {
   const rows = await getDb()

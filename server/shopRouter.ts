@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { TRPCError } from '@trpc/server'
 import { eq } from 'drizzle-orm'
 import { createRouter, publicQuery, adminQuery } from './middleware'
-import { getDb } from './queries/connection'
+import { getDb } from '../server/queries/connection'
 import { contactMessages } from '@db/schema'
 import { orderStatuses } from '@contracts/shop'
 import { enforceRateLimit } from './rate-limit'
@@ -13,7 +13,7 @@ import {
   listAdminCatalog,
   listPublicCatalog,
   updateProductRecord,
-} from './queries/products'
+} from '../server/queries/products'
 import {
   addContactMessage,
   addSubscriber,
@@ -23,7 +23,7 @@ import {
   listMessages,
   listSubscribers,
   updateOrderAdmin,
-} from './queries/shop'
+} from '../server/queries/shop'
 
 const cartItemSchema = z.object({
   productId: z.string().min(1).max(80),
