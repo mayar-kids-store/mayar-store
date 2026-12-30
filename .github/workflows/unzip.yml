@@ -1,0 +1,20 @@
+name: unzip
+on: [workflow_dispatch, push]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f app.zip ]; then
+            unzip -oq app.zip
+            if [ -d app ]; then cp -rn app/* . && cp -rn app/.[!.]* . 2>/dev/null || true; rm -rf app; fi
+            rm -f app.zip
+            git config user.name "mayar-bot"
+            git config user.email "bot@https://github.com"
+            git add -A
+            git commit -m "extract app"
+            git push
+          fi
