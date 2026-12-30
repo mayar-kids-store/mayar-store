@@ -1,0 +1,71 @@
+@import './fonts.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primitive palette — derived from manuscript, terracotta, sage and dusty blue */
+  --p-forest: oklch(0.28 0.026 152);
+  --p-forest-soft: oklch(0.37 0.035 151);
+  --p-paper: oklch(0.945 0.013 90);
+  --p-paper-bright: oklch(0.976 0.009 95);
+  --p-parchment: oklch(0.918 0.047 91);
+  --p-terracotta: oklch(0.65 0.098 48);
+  --p-terracotta-dark: oklch(0.49 0.09 45);
+  --p-sage: oklch(0.79 0.048 159);
+  --p-blue: oklch(0.7 0.05 238);
+  --p-butter: oklch(0.89 0.12 98);
+  --p-line: oklch(0.84 0.015 100);
+  --p-ink: oklch(0.25 0.02 155);
+  --p-muted: oklch(0.43 0.018 150);
+  --p-danger: oklch(0.52 0.16 28);
+
+  /* Semantic tokens */
+  --surface: var(--p-paper);
+  --surface-raised: var(--p-paper-bright);
+  --surface-soft: var(--p-parchment);
+  --ink: var(--p-ink);
+  --ink-muted: var(--p-muted);
+  --action: var(--p-forest);
+  --action-hover: var(--p-forest-soft);
+  --accent: var(--p-terracotta);
+  --accent-dark: var(--p-terracotta-dark);
+  --border-color: var(--p-line);
+  --success: oklch(0.48 0.09 150);
+  --error: var(--p-danger);
+  --focus: var(--p-terracotta-dark);
+
+  /* Component tokens */
+  --button-bg: var(--action);
+  --button-bg-hover: var(--action-hover);
+  --button-text: var(--p-paper-bright);
+  --card-bg: transparent;
+  --card-radius: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  color: var(--ink);
+  background: var(--surface);
+  font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: var(--surface); color: var(--ink); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+body, button, input, select, textarea { font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+button, input, select, textarea { font-size: inherit; }
+button, a, summary, select { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: 'Amiri', serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h3 { line-height: 1.35; text-wrap: balance; }
+::selection { background: var(--p-butter); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 8px; right: 8px; transform: translateY(-160%); z-index: 100; background: var(--action); color: var(--button-text); padding: 12px 18px; text-decoration: none; }
+.skip-link:focus-visible { transform: translateY(0); }
