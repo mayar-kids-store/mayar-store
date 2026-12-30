@@ -1,4 +1,4 @@
-name: unzip
+name: fix-api
 on: [workflow_dispatch, push]
 permissions:
   contents: write
@@ -8,13 +8,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ -f app.zip ]; then
-            unzip -oq app.zip
-            if [ -d app ]; then cp -rn app/* . && cp -rn app/.[!.]* . 2>/dev/null || true; rm -rf app; fi
-            rm -f app.zip
+          rm -f .vercelignore
+          if [ -d api ]; then
+            mkdir -p server
+            for item in api/*; do
+              base=$(basename "$item")
+              if [ "$base" != "index.ts" ] && [ "$base" != "index.js" ]; then
+                rm -rf "server/$base"
+                mv "$item" "server/$base"
+              fi
+            done
+            find api server -type f \( -name "*.ts" -o -name "*.js" \) -exec sed -i \
+              -e 's|@api/|@server/|g' \
+              -e 's|\./routes/|../server/routes/|g' \
+              -e 's|\./queries/|../server/queries/|g' \
+              -e 's|\./lib/|../server/lib/|g' \
+              -e 's|\./middleware/|../server/middleware/|g' {} +
+            sed -i 's|"@api/\*"|"@server/*"|g; s|"\./api/\*"|"./server/*"|g' tsconfig.json
             git config user.name "mayar-bot"
             git config user.email "bot@https://github.com"
             git add -A
-            git commit -m "extract app"
-            git push
+            git diff --cached --quiet || (git commit -m "move api helpers to server" && git push)
           fi
